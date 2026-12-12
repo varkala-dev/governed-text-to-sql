@@ -1,0 +1,22 @@
+[
+  ["north", "2025-01-31", "payment", "settled", "web", 12500],
+  ["north", "2025-02-01", "payment", "settled", "web", 4200],
+  ["north", "2025-02-12", "payment", "settled", "store", 7300],
+  ["north", "2025-02-28", "payment", "settled", "web", 2900],
+  ["north", "2025-02-17", "payment", "failed", "store", 600],
+  ["north", "2025-02-15", "payment", "pending", "mobile", 8200],
+  ["north", "2025-02-04", "refund", "completed", "web", 1500],
+  ["north", "2025-02-18", "refund", "completed", "store", 1200],
+  ["north", "2025-02-20", "refund", "pending", "store", 400],
+  ["north", "2025-03-01", "payment", "settled", "mobile", 9800],
+  ["north", "2025-03-02", "refund", "completed", "web", 500],
+  ["north", "2025-12-31", "payment", "settled", "web", 4500],
+  ["north", "2026-01-01", "payment", "settled", "web", 100],
+  ["south", "2025-01-31", "payment", "settled", "store", 10875],
+  ["south", "2025-02-01", "payment", "settled", "mobile", 5100],
+  ["south", "2025-02-14", "payment", "settled", "store", 3500],
+  ["south", "2025-02-19", "payment", "failed", "web", 4900],
+  ["south", "2025-02-20", "refund", "completed", "mobile", 300],
+  ["south", "2025-02-25", "refund", "pending", "store", 995],
+  ["south", "2025-03-01", "payment", "settled", "web", 2700]
+]

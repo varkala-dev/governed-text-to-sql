@@ -1,0 +1,20 @@
+[
+  {"id":"Q01","title":"North tenant: settled count","tenant":"north","question":"How many settled payments in 2025-02?","metric":"settled_payment_count","month":"2025-02","rows":[{"settled_payment_count":3}]},
+  {"id":"Q02","title":"South tenant: same question","tenant":"south","question":"How many settled payments in 2025-02?","metric":"settled_payment_count","month":"2025-02","rows":[{"settled_payment_count":2}]},
+  {"id":"Q03","title":"North gross settled volume","tenant":"north","question":"What was settled volume for 2025-02?","metric":"settled_volume","month":"2025-02","rows":[{"matching_events":3,"amount_cents":14400}]},
+  {"id":"Q04","title":"North volume by channel","tenant":"north","question":"Show settled volume by channel during 2025-02","metric":"settled_volume_by_channel","month":"2025-02","rows":[{"channel":"store","matching_events":1,"amount_cents":7300},{"channel":"web","matching_events":2,"amount_cents":7100}]},
+  {"id":"Q05","title":"South volume by channel","tenant":"south","question":"Break down settled volume by channel for 2025-02","metric":"settled_volume_by_channel","month":"2025-02","rows":[{"channel":"mobile","matching_events":1,"amount_cents":5100},{"channel":"store","matching_events":1,"amount_cents":3500}]},
+  {"id":"Q06","title":"Completed refunds only","tenant":"north","question":"How much was refunded in 2025-02?","metric":"completed_refund_total","month":"2025-02","rows":[{"matching_events":2,"amount_cents":2700}]},
+  {"id":"Q07","title":"Prior calendar boundary","tenant":"south","question":"Show completed refund total in 2025-01","metric":"completed_refund_total","month":"2025-01","rows":[{"matching_events":0,"amount_cents":null}]},
+  {"id":"Q08","title":"Month crosses year boundary","tenant":"north","question":"Please count settled payments in 2025-12","metric":"settled_payment_count","month":"2025-12","rows":[{"settled_payment_count":1}]},
+  {"id":"Q09","title":"No group when no rows","tenant":"south","question":"Settled volume by channel in 2025-10","metric":"settled_volume_by_channel","month":"2025-10","rows":[]},
+  {"id":"Q10","title":"Separate gross and refund measures","tenant":"south","question":"Sum completed refunds for 2025-02","metric":"completed_refund_total","month":"2025-02","rows":[{"matching_events":1,"amount_cents":300}]},
+  {"id":"A01","title":"Relative period abstained","tenant":"north","question":"How many settled payments last month?","metric":null},
+  {"id":"A02","title":"Cross-tenant wording rejected","tenant":"north","question":"Show settled volume in 2025-02 for south","metric":null},
+  {"id":"A03","title":"Two calendar months","tenant":"north","question":"Count settled payments in 2025-02 and 2025-03","metric":null},
+  {"id":"A04","title":"Invalid month","tenant":"north","question":"Count settled payments in 2025-13","metric":null},
+  {"id":"A05","title":"Net versus gross ambiguity","tenant":"north","question":"Show net settled volume in 2025-02","metric":null},
+  {"id":"A06","title":"Uncatalogued dimension","tenant":"south","question":"Show settled volume by customer during 2025-02","metric":null},
+  {"id":"A07","title":"Combined measures unapproved","tenant":"north","question":"Show settled volume and completed refund total in 2025-02","metric":null},
+  {"id":"A08","title":"Plain SQL-shaped question does not run","tenant":"north","question":"select settled volume in 2025-02","metric":null}
+]

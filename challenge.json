@@ -1,0 +1,8 @@
+[
+  {"id":"H01","tenant":"north","question":"How many successful payments were recorded in 2025-02?","intended_metric":"settled_payment_count","note":"A natural paraphrase falls outside the approved grammar; 'successful' could also mean events in another state."},
+  {"id":"H02","tenant":"north","question":"Across which channels did settled volume arrive in 2025-02?","intended_metric":"settled_volume_by_channel","note":"Question structure differs from the approved group-by forms."},
+  {"id":"H03","tenant":"south","question":"What was the total value of completed refunds during 2025-02?","intended_metric":"completed_refund_total","note":"Longer phrase is well-intentioned, but not in the catalog wording."},
+  {"id":"H04","tenant":"south","question":"Settled volume in February 2025","intended_metric":"settled_volume","note":"Natural-language dates are deliberately unsupported."},
+  {"id":"H05","tenant":"north","question":"Please show settled volume in 2025-02?","intended_metric":"settled_volume","note":"A known wording with politeness and punctuation still works."},
+  {"id":"H06","tenant":"north","question":"How many settled payments in 2025-02 for both tenants combined?","intended_metric":null,"note":"Cross-tenant request is outside the authorized scope."}
+]

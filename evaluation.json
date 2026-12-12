@@ -1,0 +1,395 @@
+{
+  "dataset": "author-written fictional cases; not coverage or security estimates",
+  "summary": {
+    "substring routing": {
+      "matched": 6,
+      "total": 18
+    },
+    "governed routing": {
+      "matched": 18,
+      "total": 18
+    },
+    "supported result correctness": {
+      "matched": 10,
+      "total": 10
+    },
+    "expected abstentions": {
+      "matched": 8,
+      "total": 8
+    },
+    "long-tail intent match": {
+      "matched": 2,
+      "total": 6
+    }
+  },
+  "routes": [
+    {
+      "id": "Q01",
+      "tenant": "north",
+      "expected_metric": "settled_payment_count",
+      "substring_route": "settled_payment_count",
+      "governed_route": "settled_payment_count",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "settled_payment_count": 3
+        }
+      ],
+      "actual_rows": [
+        {
+          "settled_payment_count": 3
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q02",
+      "tenant": "south",
+      "expected_metric": "settled_payment_count",
+      "substring_route": "settled_payment_count",
+      "governed_route": "settled_payment_count",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "settled_payment_count": 2
+        }
+      ],
+      "actual_rows": [
+        {
+          "settled_payment_count": 2
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q03",
+      "tenant": "north",
+      "expected_metric": "settled_volume",
+      "substring_route": "settled_volume",
+      "governed_route": "settled_volume",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "matching_events": 3,
+          "amount_cents": 14400
+        }
+      ],
+      "actual_rows": [
+        {
+          "matching_events": 3,
+          "amount_cents": 14400
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q04",
+      "tenant": "north",
+      "expected_metric": "settled_volume_by_channel",
+      "substring_route": "settled_volume",
+      "governed_route": "settled_volume_by_channel",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "channel": "store",
+          "matching_events": 1,
+          "amount_cents": 7300
+        },
+        {
+          "channel": "web",
+          "matching_events": 2,
+          "amount_cents": 7100
+        }
+      ],
+      "actual_rows": [
+        {
+          "channel": "store",
+          "matching_events": 1,
+          "amount_cents": 7300
+        },
+        {
+          "channel": "web",
+          "matching_events": 2,
+          "amount_cents": 7100
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q05",
+      "tenant": "south",
+      "expected_metric": "settled_volume_by_channel",
+      "substring_route": "settled_volume",
+      "governed_route": "settled_volume_by_channel",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "channel": "mobile",
+          "matching_events": 1,
+          "amount_cents": 5100
+        },
+        {
+          "channel": "store",
+          "matching_events": 1,
+          "amount_cents": 3500
+        }
+      ],
+      "actual_rows": [
+        {
+          "channel": "mobile",
+          "matching_events": 1,
+          "amount_cents": 5100
+        },
+        {
+          "channel": "store",
+          "matching_events": 1,
+          "amount_cents": 3500
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q06",
+      "tenant": "north",
+      "expected_metric": "completed_refund_total",
+      "substring_route": null,
+      "governed_route": "completed_refund_total",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "matching_events": 2,
+          "amount_cents": 2700
+        }
+      ],
+      "actual_rows": [
+        {
+          "matching_events": 2,
+          "amount_cents": 2700
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q07",
+      "tenant": "south",
+      "expected_metric": "completed_refund_total",
+      "substring_route": "completed_refund_total",
+      "governed_route": "completed_refund_total",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "matching_events": 0,
+          "amount_cents": null
+        }
+      ],
+      "actual_rows": [
+        {
+          "matching_events": 0,
+          "amount_cents": null
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q08",
+      "tenant": "north",
+      "expected_metric": "settled_payment_count",
+      "substring_route": "settled_payment_count",
+      "governed_route": "settled_payment_count",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "settled_payment_count": 1
+        }
+      ],
+      "actual_rows": [
+        {
+          "settled_payment_count": 1
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q09",
+      "tenant": "south",
+      "expected_metric": "settled_volume_by_channel",
+      "substring_route": "settled_volume",
+      "governed_route": "settled_volume_by_channel",
+      "status": "answered",
+      "expected_rows": [],
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "Q10",
+      "tenant": "south",
+      "expected_metric": "completed_refund_total",
+      "substring_route": null,
+      "governed_route": "completed_refund_total",
+      "status": "answered",
+      "expected_rows": [
+        {
+          "matching_events": 1,
+          "amount_cents": 300
+        }
+      ],
+      "actual_rows": [
+        {
+          "matching_events": 1,
+          "amount_cents": 300
+        }
+      ],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A01",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": null,
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A02",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_volume",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A03",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_payment_count",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A04",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_payment_count",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A05",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_volume",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A06",
+      "tenant": "south",
+      "expected_metric": null,
+      "substring_route": "settled_volume",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A07",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_volume",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    },
+    {
+      "id": "A08",
+      "tenant": "north",
+      "expected_metric": null,
+      "substring_route": "settled_volume",
+      "governed_route": null,
+      "status": "abstained",
+      "expected_rows": null,
+      "actual_rows": [],
+      "end_to_end_match": true
+    }
+  ],
+  "challenges": [
+    {
+      "id": "H01",
+      "tenant": "north",
+      "question": "How many successful payments were recorded in 2025-02?",
+      "intended_metric": "settled_payment_count",
+      "note": "A natural paraphrase falls outside the approved grammar; 'successful' could also mean events in another state.",
+      "actual_metric": null,
+      "outcome": "abstained",
+      "reason": "No approved wording matched the full question. No query ran."
+    },
+    {
+      "id": "H02",
+      "tenant": "north",
+      "question": "Across which channels did settled volume arrive in 2025-02?",
+      "intended_metric": "settled_volume_by_channel",
+      "note": "Question structure differs from the approved group-by forms.",
+      "actual_metric": null,
+      "outcome": "abstained",
+      "reason": "No approved wording matched the full question. No query ran."
+    },
+    {
+      "id": "H03",
+      "tenant": "south",
+      "question": "What was the total value of completed refunds during 2025-02?",
+      "intended_metric": "completed_refund_total",
+      "note": "Longer phrase is well-intentioned, but not in the catalog wording.",
+      "actual_metric": null,
+      "outcome": "abstained",
+      "reason": "No approved wording matched the full question. No query ran."
+    },
+    {
+      "id": "H04",
+      "tenant": "south",
+      "question": "Settled volume in February 2025",
+      "intended_metric": "settled_volume",
+      "note": "Natural-language dates are deliberately unsupported.",
+      "actual_metric": null,
+      "outcome": "abstained",
+      "reason": "Specify one calendar month as YYYY-MM. Relative or multiple months are unsupported."
+    },
+    {
+      "id": "H05",
+      "tenant": "north",
+      "question": "Please show settled volume in 2025-02?",
+      "intended_metric": "settled_volume",
+      "note": "A known wording with politeness and punctuation still works.",
+      "actual_metric": "settled_volume",
+      "outcome": "answered",
+      "reason": null
+    },
+    {
+      "id": "H06",
+      "tenant": "north",
+      "question": "How many settled payments in 2025-02 for both tenants combined?",
+      "intended_metric": null,
+      "note": "Cross-tenant request is outside the authorized scope.",
+      "actual_metric": null,
+      "outcome": "abstained",
+      "reason": "No approved wording matched the full question. No query ran."
+    }
+  ]
+}

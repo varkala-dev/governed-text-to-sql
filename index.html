@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Scope | Governed analytics</title>
+<style>
+:root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#192b43;background:#f1f5fa;--ink:#192b43;--sub:#4a5d76;--line:#ced9e7;--accent:#214c92;--paper:#fff;--tint:#e8f0fc;--good:#dff5e9;--warm:#fff1d6}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1120px;margin:auto;padding:0 22px}header{background:#152e51;color:#fff;padding:34px 0 30px;border-bottom:5px solid #7ca9e9}header h1{font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.06;margin:6px 0 12px;letter-spacing:-.05em}header p{margin:0;color:#d8e4f4;max-width:630px}.label{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--accent)}header .label{color:#c2d9ff}
+main{margin:21px auto 38px!important}.grid{display:grid;grid-template-columns:263px minmax(0,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}nav{align-self:start}.buttons{display:grid;gap:7px}button{font:inherit;color:var(--ink);background:#fff;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.9rem}button:hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);font-weight:700}button:focus-visible,summary:focus-visible{outline:3px solid #3f6ebc;outline-offset:3px}h2{font-size:1.18rem;letter-spacing:-.02em;margin:5px 0 10px}h3{margin:10px 0 3px;font-size:1rem}p{margin:5px 0}
+.detail-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.detail-head h2{margin:0}.pill{font-size:.76rem;border-radius:999px;padding:4px 8px;font-weight:800;background:var(--good);color:#135b39}.pill.abstained{background:var(--warm);color:#724508}blockquote{margin:9px 0 7px;padding:9px 11px;border-left:3px solid #769ad0;background:#f2f6fc}.muted{color:var(--sub);font-size:.88rem}
+table{border-collapse:collapse;width:100%;margin:9px 0 11px;text-align:left;font-size:.9rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:#edf2f9;font-weight:700}td{font-variant-numeric:tabular-nums}details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:700}pre{margin:7px 0;background:#eff4fb;border-radius:8px;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font: .82rem/1.6 ui-monospace,monospace}.bench{margin-top:15px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{padding:9px;background:#eff4fb;border-radius:8px}.metric span,.metric strong{display:block}.metric span{font-size:.82rem;color:var(--sub)}footer{margin-top:14px;color:var(--sub);font-size:.85rem}.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:725px){.grid{grid-template-columns:1fr}.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 13px}}@media(max-width:480px){.metrics{grid-template-columns:1fr}.card{padding:12px}th,td{padding:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="label">Portfolio demo / fictional payment events</div>
+<h1>Ledger Scope</h1><p>Trace a natural-language analytics question to a checked metric, a caller-scoped SQLite query, and its evidence trail. Unsure or out of scope? No query runs.</p></div></header>
+<main class="wrap">
+  <div class="grid">
+    <nav class="card" aria-label="Fictional analytics requests">
+      <div class="label">Replay library</div><h2>Choose a question</h2>
+      <div class="buttons" id="case-list"></div>
+      <noscript><p>Enable JavaScript to browse local replays.</p></noscript>
+    </nav>
+    <article class="card" id="detail" aria-label="Result and provenance"><p>Loading replay…</p></article>
+  </div>
+  <p class="live" id="announce" role="status"></p>
+  <section class="card bench" aria-labelledby="bench-title">
+    <div class="label">Synthetic benchmark</div><h2 id="bench-title">Correct routing does not imply broad language coverage</h2>
+    <div class="metrics" id="metrics"></div>
+    <p class="muted">Author-written smoke tests, not independent performance or security evidence. The long-tail set includes well-intentioned paraphrases the grammar did not accept.</p>
+  </section>
+  <footer>Offline replay of measured Python outputs. No backend, live data, arbitrary SQL input, or account login.</footer>
+</main>
+<script type="application/json" id="payload">{"samples":[{"id":"Q01","title":"North tenant: settled count","tenant":"north","question":"How many settled payments in 2025-02?","result":{"status":"answered","intent":{"metric":"settled_payment_count","month":"2025-02"},"rows":[{"settled_payment_count":3}],"definition":"Count settled payment events, not attempts or distinct customers.","provenance":{"catalog_version":"finance-metrics-v1","dataset_version":"fictional-payments-v1","scope":"north","interval_start_inclusive":"2025-02-01","interval_end_exclusive":"2025-03-01","currency_for_amount_fields":"USD cents","sql_template":"SELECT COUNT(*) AS settled_payment_count FROM payment_events WHERE tenant_key = ? AND event_day >= ? AND event_day \u003c ? AND event_kind = ? AND event_state = ?","bound_parameter_names":["tenant_key","from_date","to_date","event_kind","event_state"],"bound_parameters":["north","2025-02-01","2025-03-01","payment","settled"]},"trace":["Validated a typed catalog intent.","Loaded only caller-scoped synthetic rows.","Ran a fixed parameterized query on a query-only connection."]}},{"id":"Q02","title":"South tenant: same question","tenant":"south","question":"How many settled payments in 2025-02?","result":{"status":"answered","intent":{"metric":"settled_payment_count","month":"2025-02"},"rows":[{"settled_payment_count":2}],"definition":"Count settled payment events, not attempts or distinct customers.","provenance":{"catalog_version":"finance-metrics-v1","dataset_version":"fictional-payments-v1","scope":"south","interval_start_inclusive":"2025-02-01","interval_end_exclusive":"2025-03-01","currency_for_amount_fields":"USD cents","sql_template":"SELECT COUNT(*) AS settled_payment_count FROM payment_events WHERE tenant_key = ? AND event_day >= ? AND event_day \u003c ? AND event_kind = ? AND event_state = ?","bound_parameter_names":["tenant_key","from_date","to_date","event_kind","event_state"],"bound_parameters":["south","2025-02-01","2025-03-01","payment","settled"]},"trace":["Validated a typed catalog intent.","Loaded only caller-scoped synthetic rows.","Ran a fixed parameterized query on a query-only connection."]}},{"id":"Q04","title":"North volume by channel","tenant":"north","question":"Show settled volume by channel during 2025-02","result":{"status":"answered","intent":{"metric":"settled_volume_by_channel","month":"2025-02"},"rows":[{"channel":"store","matching_events":1,"amount_cents":7300},{"channel":"web","matching_events":2,"amount_cents":7100}],"definition":"Sum original settled amounts by transaction channel. USD cents.","provenance":{"catalog_version":"finance-metrics-v1","dataset_version":"fictional-payments-v1","scope":"north","interval_start_inclusive":"2025-02-01","interval_end_exclusive":"2025-03-01","currency_for_amount_fields":"USD cents","sql_template":"SELECT channel, COUNT(*) AS matching_events, SUM(amount_cents) AS amount_cents FROM payment_events WHERE tenant_key = ? AND event_day >= ? AND event_day \u003c ? AND event_kind = ? AND event_state = ? GROUP BY channel ORDER BY channel","bound_parameter_names":["tenant_key","from_date","to_date","event_kind","event_state"],"bound_parameters":["north","2025-02-01","2025-03-01","payment","settled"]},"trace":["Validated a typed catalog intent.","Loaded only caller-scoped synthetic rows.","Ran a fixed parameterized query on a query-only connection."]}},{"id":"Q06","title":"Completed refunds only","tenant":"north","question":"How much was refunded in 2025-02?","result":{"status":"answered","intent":{"metric":"completed_refund_total","month":"2025-02"},"rows":[{"matching_events":2,"amount_cents":2700}],"definition":"Sum completed refund amounts by the date of the refund. USD cents.","provenance":{"catalog_version":"finance-metrics-v1","dataset_version":"fictional-payments-v1","scope":"north","interval_start_inclusive":"2025-02-01","interval_end_exclusive":"2025-03-01","currency_for_amount_fields":"USD cents","sql_template":"SELECT COUNT(*) AS matching_events, SUM(amount_cents) AS amount_cents FROM payment_events WHERE tenant_key = ? AND event_day >= ? AND event_day \u003c ? AND event_kind = ? AND event_state = ?","bound_parameter_names":["tenant_key","from_date","to_date","event_kind","event_state"],"bound_parameters":["north","2025-02-01","2025-03-01","refund","completed"]},"trace":["Validated a typed catalog intent.","Loaded only caller-scoped synthetic rows.","Ran a fixed parameterized query on a query-only connection."]}},{"id":"A02","title":"Cross-tenant wording rejected","tenant":"north","question":"Show settled volume in 2025-02 for south","result":{"status":"abstained","reason":"No approved wording matched the full question. No query ran.","rows":[],"provenance":null,"trace":["Intent not approved by wording and calendar rules; no query ran."]}},{"id":"A01","title":"Relative period abstained","tenant":"north","question":"How many settled payments last month?","result":{"status":"abstained","reason":"Specify one calendar month as YYYY-MM. Relative or multiple months are unsupported.","rows":[],"provenance":null,"trace":["Intent not approved by wording and calendar rules; no query ran."]}},{"id":"Q07","title":"Prior calendar boundary","tenant":"south","question":"Show completed refund total in 2025-01","result":{"status":"answered","intent":{"metric":"completed_refund_total","month":"2025-01"},"rows":[{"matching_events":0,"amount_cents":null}],"definition":"Sum completed refund amounts by the date of the refund. USD cents.","provenance":{"catalog_version":"finance-metrics-v1","dataset_version":"fictional-payments-v1","scope":"south","interval_start_inclusive":"2025-01-01","interval_end_exclusive":"2025-02-01","currency_for_amount_fields":"USD cents","sql_template":"SELECT COUNT(*) AS matching_events, SUM(amount_cents) AS amount_cents FROM payment_events WHERE tenant_key = ? AND event_day >= ? AND event_day \u003c ? AND event_kind = ? AND event_state = ?","bound_parameter_names":["tenant_key","from_date","to_date","event_kind","event_state"],"bound_parameters":["south","2025-01-01","2025-02-01","refund","completed"]},"trace":["Validated a typed catalog intent.","Loaded only caller-scoped synthetic rows.","Ran a fixed parameterized query on a query-only connection."]}}],"summary":{"substring routing":{"matched":6,"total":18},"governed routing":{"matched":18,"total":18},"supported result correctness":{"matched":10,"total":10},"expected abstentions":{"matched":8,"total":8},"long-tail intent match":{"matched":2,"total":6}}}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("payload").textContent);
+const add = (tag, text, style) => {
+  const thing = document.createElement(tag);
+  if (text !== undefined) thing.textContent = text;
+  if (style) thing.className = style;
+  return thing;
+};
+const buttons = data.samples.map((sample, i) => {
+  const button = add("button", sample.title);
+  button.type = "button";
+  button.setAttribute("aria-controls", "detail");
+  button.addEventListener("click", () => show(i));
+  byId("case-list").append(button);
+  return button;
+});
+function renderRows(rows) {
+  if (!rows.length) return add("p", "No group rows matched this period.", "muted");
+  const table = add("table");
+  const head = add("thead"), header = add("tr"), body = add("tbody");
+  const keys = Object.keys(rows[0]);
+  for (const key of keys) {
+    const cell = add("th", key.replaceAll("_", " "));
+    cell.setAttribute("scope", "col");
+    header.append(cell);
+  }
+  head.append(header);
+  for (const row of rows) {
+    const line = add("tr");
+    for (const key of keys) line.append(add("td", row[key] === null ? "No matching amount" : String(row[key])));
+    body.append(line);
+  }
+  table.append(head, body);
+  return table;
+}
+function show(index) {
+  const {title, question, tenant, result} = data.samples[index];
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  const answered = result.status === "answered";
+  const status = answered ? "Answered" : "Abstained";
+  const h = add("div", undefined, "detail-head");
+  h.append(add("h2", title), add("span", status, "pill " + result.status));
+  const root = byId("detail");
+  root.replaceChildren(add("div", "Caller scope: " + tenant, "label"), h, add("blockquote", question));
+  if (answered) {
+    const p = result.provenance;
+    root.append(add("h3", "Query result"), add("p", result.definition, "muted"), renderRows(result.rows));
+    const details = add("details");
+    details.append(add("summary", "Inspect SQL template and provenance"),
+      add("p", p.catalog_version + " / " + p.dataset_version, "muted"),
+      add("p", "Interval: " + p.interval_start_inclusive + " through (excluding) " + p.interval_end_exclusive, "muted"),
+      add("pre", p.sql_template),
+      add("pre", p.bound_parameter_names.map((name, i) => name + " = " + p.bound_parameters[i]).join("\n")));
+    root.append(details);
+  } else {
+    root.append(add("h3", "No SQL ran"), add("p", result.reason),
+      add("p", "Use one supported metric and explicit YYYY-MM. Wording never changes caller scope.", "muted"));
+  }
+  byId("announce").textContent = title + ". " + status + ".";
+}
+for (const [label, m] of Object.entries(data.summary)) {
+  if (!["substring routing", "governed routing", "long-tail intent match"].includes(label)) continue;
+  const metric = add("div", undefined, "metric");
+  metric.append(add("span", label), add("strong", m.matched + "/" + m.total));
+  byId("metrics").append(metric);
+}
+show(0);
+</script>
+</body>
+</html>
